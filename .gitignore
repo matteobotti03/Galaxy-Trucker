@@ -1,0 +1,7 @@
+/target/
+/out/
+/.idea/
+*.iml
+.DS_Store
+*.class
+server_state.data

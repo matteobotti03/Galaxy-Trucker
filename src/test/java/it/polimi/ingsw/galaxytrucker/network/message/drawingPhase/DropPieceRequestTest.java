@@ -1,0 +1,25 @@
+package it.polimi.ingsw.galaxytrucker.network.message.drawingPhase;
+
+import it.polimi.ingsw.galaxytrucker.enumerations.MessageType;
+import it.polimi.ingsw.galaxytrucker.model.pieces.Piece;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class DropPieceRequestTest {
+    @Test
+    void testConstructor() {
+        String sender = "Player1";
+        String lobby = "lobby_test";
+        Piece piece = new Piece("", 2, 3, 2, 2, "");
+
+        DropPieceRequest message = new DropPieceRequest(sender, piece, lobby);
+
+        assertEquals(sender, message.getSender());
+        assertEquals(MessageType.DROP_PIECE_REQUEST, message.getType());
+        assertEquals(lobby, message.getLobbyId());
+        assertEquals(piece, message.getPiece());
+
+    }
+
+}
